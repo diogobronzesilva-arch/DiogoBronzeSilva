@@ -77,7 +77,7 @@
 - VitaChart in Portuguese. [Project](https://diogobronzesilva.com/projects/vitachart/pt/) · [Web demo](https://diogobronzesilva.com/vitachart/pt/).
 - VitaChart in Spanish. [Project](https://diogobronzesilva.com/projects/vitachart/es/) · [Web demo](https://diogobronzesilva.com/vitachart/es/).
 - VitaChart in French. [Project](https://diogobronzesilva.com/projects/vitachart/fr/) · [Web demo](https://diogobronzesilva.com/vitachart/fr/).
-- **Privacy**: https://diogobronzesilva.com/vitachart/privacy/ (Portuguese) and https://diogobronzesilva.com/vitachart/app/privacy-en.html (English).
+- **Privacy**: [Português](https://diogobronzesilva.com/vitachart/privacy/), [English](https://diogobronzesilva.com/vitachart/privacy/en/), [Español](https://diogobronzesilva.com/vitachart/privacy/es/), [Français](https://diogobronzesilva.com/vitachart/privacy/fr/).
 - VitaChart guide and support: [Português](https://diogobronzesilva.com/vitachart/apoio/), [English](https://diogobronzesilva.com/vitachart/apoio/en/), [Español](https://diogobronzesilva.com/vitachart/apoio/es/), [Français](https://diogobronzesilva.com/vitachart/apoio/fr/). Getting started, consultation PDFs, backups and recovery.
 - **Product brand**: Bronze App.
 - **Category**: Personal fertility diary (Android, iPhone and installable web version).
