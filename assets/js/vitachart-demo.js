@@ -9,6 +9,7 @@
   const buttons = [...document.querySelectorAll("[data-demo-tab]")];
   const method = document.getElementById("demo-method");
   const language = document.getElementById("demo-language");
+  if (!method || !language) return;
   const fullscreen = document.querySelectorAll("[data-demo-fullscreen]");
   const pageLanguages = document.querySelectorAll("[data-demo-page-language]");
   const query = new URLSearchParams(window.location.search);

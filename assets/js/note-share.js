@@ -1,23 +1,40 @@
-"use strict";
+(() => {
+  "use strict";
 
-const share = document.querySelector(".note-share");
-const copy = share.querySelector("[data-copy-link]");
-const status = share.querySelector('[role="status"]');
-const fallback = share.querySelector("input");
-const url = document.querySelector('link[rel="canonical"]').href;
+  const share = document.querySelector(".note-share");
+  if (!share) return;
+  const copy = share.querySelector("[data-copy-link]");
+  const status = share.querySelector('[role="status"]');
+  const fallback = share.querySelector("input");
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (!copy || !status || !fallback || !canonical) return;
 
-copy.addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(url);
-    status.textContent = copy.dataset.copied;
-    fallback.hidden = true;
-  } catch {
+  const url = canonical.href;
+  let resetTimer = null;
+
+  copy.addEventListener("click", async () => {
+    if (resetTimer !== null) {
+      window.clearTimeout(resetTimer);
+      resetTimer = null;
+    }
     status.textContent = "";
-    fallback.value = url;
-    fallback.hidden = false;
-    fallback.focus();
-    fallback.select();
-  }
-});
+    try {
+      await navigator.clipboard.writeText(url);
+      fallback.hidden = true;
+      window.requestAnimationFrame(() => {
+        status.textContent = copy.dataset.copied;
+      });
+      resetTimer = window.setTimeout(() => {
+        status.textContent = "";
+        resetTimer = null;
+      }, 4000);
+    } catch {
+      fallback.value = url;
+      fallback.hidden = false;
+      fallback.focus();
+      fallback.select();
+    }
+  });
 
-share.hidden = false;
+  share.hidden = false;
+})();

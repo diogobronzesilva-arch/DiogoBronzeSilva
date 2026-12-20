@@ -5,9 +5,11 @@ Website pessoal e publicação editorial bilingue (EN / PT-PT) de Diogo Bronze S
 Domínio: **diogobronzesilva.com**  
 Email público: **hello@diogobronzesilva.com**
 
-## Estado atual — 21 de novembro de 2026
+## Estado atual — 20 de Dezembro de 2026
 
-O site está publicado no Cloudflare Pages (commit de referência `325449c`, após as PRs #100 e #101), com DNS e DNSSEC no Cloudflare. O domínio continua registado na Hostinger, com renovação automática ativa. A entrada de email encaminha pelo Cloudflare e a saída usa Resend via Gmail. O estado de produção e o DMARC em `p=none`, com relatórios a recolher no Cloudflare, estão registados em [OPERATIONS.md](OPERATIONS.md).
+O site está publicado no Cloudflare Pages (commit de referência em `main`: `6a39764`, PR #105), com DNS e DNSSEC no Cloudflare. O domínio continua registado na Hostinger, com renovação automática ativa. A entrada de email encaminha pelo Cloudflare e a saída usa Resend via Gmail. O estado de produção e o DMARC em `p=none`, com relatórios a recolher no Cloudflare, estão registados em [OPERATIONS.md](OPERATIONS.md).
+
+Na branch `chore/audit-fixes-abc` foram aplicadas as melhorias das Fases A, B e C de [AUDIT.md](AUDIT.md) (limpeza de `vitachart/screenshots/` e legado morto, cache-busting obrigatório em CSS/JS, acessibilidade WCAG AA e ARIA, desacoplamento de fontes, otimização de imagens, endurecimento de `_headers`/JS/CI e atualização documental). Estas alterações aguardam revisão e merge expresso para `main`.
 
 ## Estrutura
 
@@ -74,7 +76,7 @@ A experiência profissional serve para sustentar estas ideias, não para transfo
 3. Adicionar a entrada no topo da secção de notas recentes em `notes/index.html`.
 4. Adicionar a URL a `sitemap.xml`.
 5. Adicionar um `<item>` no topo de `feed.xml`.
-6. Actualizar sempre `Latest Notes` na Home, mantendo apenas as três notas publicadas mais recentes, por ordem decrescente de data.
+6. Actualizar sempre `Latest Notes` na Home, mantendo apenas as quatro notas publicadas mais recentes, por ordem decrescente de data (validado por `scripts/check_site.py`).
 
 O RSS contém apenas textos publicados. Participações em podcasts ou entrevistas não entram no feed.
 
@@ -114,13 +116,13 @@ Manter em cada página publicada:
 
 A estética deve continuar editorial, calma, clássica e com muito espaço negativo. Evitar elementos visuais típicos de SaaS, animações gratuitas, cartões excessivos e componentes que façam o site parecer um template.
 
-### Revisão editorial e estabilidade de navegação — 21 de novembro de 2026
+### Revisão editorial e estabilidade de navegação — 21 de Novembro de 2026
 
 - **Seletor de idioma tipográfico (`EN / PT`):** em computador fica à direita da navegação, com um divisor de `1px`. Em ecrãs estreitos fica na linha da assinatura, acima da navegação, com alvos de pelo menos `44 × 44px`.
 - **Estabilidade entre páginas:** `scrollbar-gutter: stable` em `html`, indicador ativo `[aria-current]` fora do fluxo e `line-height: 1.4` nas ligações do cabeçalho.
 - **Medição local em Chrome:** os links do cabeçalho conservaram a posição horizontal em `/work/`, `/notes/` e `/contact/` a `1440 × 900px` e em `/work/pt/` e `/notes/pt/` a `390 × 844px`.
 - **Home centrada nos textos e biblioteca `/notes/` funcional:** `Latest Notes` sobe para 2.º bloco da Home; `/notes/` ganha bloco «Por onde começar», filtros progressivos por tema/idioma e pesquisa; artigos ganham leituras relacionadas e botão «Copiar ligação».
-- **Folha de estilos partilhada:** `site.css?v=20261121-2` é usada pelos 50 HTML do site fora de `/vitachart/app/`, contando com `404.html` e o molde local de notas.
+- **Folhas de estilo e scripts versionados:** `site.css?v=20261220-1` é usada pelos 53 HTML do site fora de `/vitachart/app/`, contando com `404.html` e o molde local de notas. Todos os ficheiros em `/assets/css/` e `/assets/js/` usam `?v=` obrigatório e validado.
 
 ## Privacidade e dependências
 
@@ -160,7 +162,7 @@ Para uma verificação manual da publicação já concluída, corre `python3 scr
 
 O email de entrada usa Cloudflare Email Routing, com catch-all e regras explícitas para `diogo@` e `hello@`, encaminhadas para a caixa pessoal Gmail. O catch-all cobre aliases futuros; Email Routing não fornece uma caixa postal.
 
-O domínio está verificado no Resend para envio. O Gmail está configurado para enviar como `diogo@diogobronzesilva.com` através do SMTP do Resend. Isto não transforma o Resend numa caixa postal. O encaminhamento de entrada e o envio de saída foram testados. Em 28 de setembro de 2026, uma mensagem enviada como `diogo@diogobronzesilva.com` chegou à caixa pessoal Gmail e o remetente foi confirmado.
+O domínio está verificado no Resend para envio. O Gmail está configurado para enviar como `diogo@diogobronzesilva.com` através do SMTP do Resend. Isto não transforma o Resend numa caixa postal. O encaminhamento de entrada e o envio de saída foram testados. Em 28 de Setembro de 2026, uma mensagem enviada como `diogo@diogobronzesilva.com` chegou à caixa pessoal Gmail e o remetente foi confirmado.
 
 Os links `mailto:` em Work e Contact estão envolvidos em comentários `email_off`. Esta exceção evita que a ofuscação de endereços da Cloudflare substitua os links e injete `email-decode.min.js`; a ofuscação global da Cloudflare mantém-se ativa para quaisquer outros endereços.
 

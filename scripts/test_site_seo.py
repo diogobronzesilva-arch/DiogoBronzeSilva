@@ -172,49 +172,16 @@ class VitaChartSampleTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.html = (cls.root / 'vitachart/index.html').read_text(encoding='utf-8')
-        cls.samples = json.loads(re.search(r'<script type="application/json" id="vitachart-samples">(.*?)</script>', cls.html, re.S).group(1))
 
-    def test_samples_identify_the_matching_pdf_exports(self):
-        self.assertEqual({'28', '47'}, set(self.samples))
-        for sample in self.samples.values():
-            pdf = self.root / sample['pdf'].lstrip('/')
-            self.assertEqual(sample['pdfSha256'], hashlib.sha256(pdf.read_bytes()).hexdigest())
-            self.assertTrue((self.root / sample['preview'].lstrip('/')).is_file())
-            self.assertEqual(1 if sample['length'] == 28 else 2, sample['pages'])
-
-    def test_actual_lengths_dates_and_report_annotations(self):
-        for sample in self.samples.values():
-            days = sample['days']
-            self.assertEqual(sample['length'], len(days))
-            start = date.fromisoformat(sample['start'])
-            for i, day in enumerate(days):
-                self.assertEqual(i + 1, day['day'])
-                self.assertEqual((start + timedelta(days=i)).isoformat(), day['date'])
-            self.assertEqual(sample['end'], days[-1]['date'])
-            self.assertEqual('P', days[14]['marker'])
-            self.assertEqual(['1', '2', '3'], [d['marker'] for d in days[15:18]])
-
-    def test_unobserved_day_is_not_converted_to_no_mucus(self):
-        for sample in self.samples.values():
-            days = sample['days']
-            self.assertEqual(sample['recorded'], sum(d['observed'] for d in days))
-            missing = days[7]
-            self.assertFalse(missing['observed'])
-            self.assertEqual('', missing['code'])
-            self.assertEqual('unknown', missing['stamp'])
-            self.assertTrue(missing['temperature'])
-            self.assertEqual('0 AD', days[6]['code'])
-            self.assertTrue(days[9]['question'])
-            self.assertTrue(days[17]['medication'])
-
-    def test_chart_and_reports_survive_without_the_script(self):
-        self.assertEqual(28, len(re.findall(r'class="demo-day" disabled data-day=', self.html)))
-        self.assertIn('Day 15 &middot; 15 Aug 2026', self.html)
-        self.assertIn('/assets/docs/vitachart-sample-47-days.pdf', self.html)
-        self.assertIn('/assets/docs/vitachart-sample-consultation-chart.pdf', self.html)
-        self.assertIn('For invited testers', self.html)
-        self.assertIn('data-style="CREIGHTON"', self.html)
-        self.assertIn('data-style="BILLINGS"', self.html)
+    def test_sample_pdfs_exist_and_remain_linked_without_legacy_fallback(self):
+        for pdf_rel in (
+            '/assets/docs/vitachart-sample-consultation-chart.pdf',
+            '/assets/docs/vitachart-sample-47-days.pdf',
+        ):
+            self.assertIn(pdf_rel, self.html)
+            self.assertTrue((self.root / pdf_rel.lstrip('/')).is_file())
+        self.assertNotIn('vitachart-samples', self.html)
+        self.assertNotIn('demo-static-fallback', self.html)
         self.assertIn('WOOMB International', self.html)
 
 
@@ -233,7 +200,8 @@ class VitaChartLiveDemoTests(unittest.TestCase):
         self.assertTrue(entry.startswith(f"demo-{self.release['version']}-build{self.release['build']}-"))
         self.assertIn('/vitachart/app/' + entry + '?demo=1', self.html)
         self.assertEqual((self.root / 'vitachart/app' / entry).read_bytes(), (self.root / 'vitachart/app/index.html').read_bytes())
-        self.assertIn('class="demo-static-fallback vc-details"', self.html)
+        self.assertNotIn('demo-static-fallback', self.html)
+        self.assertNotIn('vitachart-samples', self.html)
         self.assertNotIn('class="gallery-carousel"', self.html)
         self.assertNotIn('describeBillingsEquivalent', self.client)
 
@@ -248,7 +216,7 @@ class VitaChartLiveDemoTests(unittest.TestCase):
         self.assertNotIn('frame.src =', self.client)
 
     def test_demo_page_and_app_default_to_english(self):
-        self.assertIn('<html lang="en">', self.html)
+        self.assertIn('<html lang="en-GB">', self.html)
         self.assertIn('"inLanguage": "en"', self.html)
         self.assertIn('content="en_GB"', self.html)
         self.assertNotIn('lang=pt', self.html)
@@ -418,7 +386,7 @@ class VitaChartLocaleTests(unittest.TestCase):
                     html = self.read_variant(family, language)
                     parser = PageParser()
                     parser.feed(html)
-                    self.assertIn(f'<html lang="{tag if language != "en" else "en"}">', html)
+                    self.assertIn(f'<html lang="{tag}">', html)
                     for alternative, locale in self.locales.items():
                         suffix = f'{alternative}/' if alternative != 'en' else ''
                         href = f'/{family}/{suffix}'

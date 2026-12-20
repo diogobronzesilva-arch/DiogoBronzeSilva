@@ -39,3 +39,8 @@ Consolidação do que foi validado neste projeto (PRs #100 e #101) e puxado de B
 - **Disciplina tipográfica e numérica (Bronze Podcast e VitaCare):** preservar os papéis de Newsreader (leitura) e Instrument Sans (interface) com fontes `.woff2` locais de pesos reais. Usar `tabular-nums` em colunas de datas e métricas comparáveis e `user-select: none` apenas onde a seleção interfere com um controlo. Manter `?v=` consistente nas páginas que carregam `site.css`. O pacote em `/vitachart/app/` tem estilos e scripts próprios.
 - **Acessibilidade, proveniência e provas reais (Bronze Podcast e Bronze Art):** verificar ampliação de texto, reflow, espaçamento e foco de teclado, incluindo o regresso do foco ao fechar um diálogo com `Escape` em WebKit quando aplicável. Registar o motor, as dimensões e as rotas comparadas na revisão visual e identificar a origem das imagens.
 - **Sondas periódicas:** manter a auditoria semanal existente em produção (decisão de 07/11/2026; orçamento Actions em 0 USD).
+
+
+## Regra editorial transversal — Maiúsculas em datas e estações (PT e EN)
+
+Em todo o texto, interface, formatadores de datas e cartões sociais gerados — tanto em português (`pt-PT`) como em inglês (`en`) — **dias da semana** (`Segunda-feira`..`Domingo` / `Monday`..`Sunday`), **meses do ano por extenso e abreviados** (`Janeiro`..`Dezembro`, `Jan`..`Dez` / `January`..`December`) e **estações do ano** (`Primavera`, `Verão`, `Outono`, `Inverno` / `Spring`, `Summer`, `Autumn`, `Winter`) **começam sempre por letra maiúscula**.

@@ -78,6 +78,8 @@ class PageParser(HTMLParser):
         self._in_navigation = False
         self.inputs: list[dict[str, str]] = []
         self.labels_for: set[str] = set()
+        self.idrefs: list[tuple[str, str]] = []
+        self.forms: list[dict[str, str]] = []
         self.ids: list[str] = []
         self.stylesheets: list[str] = []
         self.rss_links: list[str] = []
@@ -173,6 +175,13 @@ class PageParser(HTMLParser):
 
         if tag == "label" and data.get("for"):
             self.labels_for.add(data["for"])
+            self.idrefs.append(("for", data["for"]))
+        for ref_attr in ("aria-labelledby", "aria-describedby", "aria-controls"):
+            if data.get(ref_attr):
+                for target_id in data[ref_attr].split():
+                    self.idrefs.append((ref_attr, target_id))
+        if tag == "form":
+            self.forms.append(data)
 
         if tag == "script" and data.get("type", "").lower() == "application/ld+json":
             self._json_ld_buffer = []
@@ -378,7 +387,7 @@ def check_page_shell(report: Report, rel: Path, parser: PageParser) -> None:
 
 def check_html(report: Report) -> dict[Path, PageParser]:
     parsed: dict[Path, PageParser] = {}
-    stylesheet_versions: dict[Path, str] = {}
+    asset_versions: dict[str, dict[Path, str]] = {}
 
     for path in all_html_files():
         rel = relative(path)
@@ -424,6 +433,19 @@ def check_html(report: Report) -> dict[Path, PageParser]:
                         rel,
                     )
 
+        for form in parser.forms:
+            if form.get("target", "").lower() == "_blank":
+                rel_tokens = {token.lower() for token in form.get("rel", "").split()}
+                if "noopener" not in rel_tokens:
+                    report.error(
+                        f"target=\"_blank\" form is missing rel=\"noopener\": {form.get('action', '')}",
+                        rel,
+                    )
+
+        for ref_attr, target_id in parser.idrefs:
+            if target_id not in seen_ids:
+                report.error(f"Broken {ref_attr} reference to missing id: {target_id}", rel)
+
         for field in parser.inputs:
             input_type = field.get("type", "text").lower()
             if input_type == "hidden":
@@ -457,18 +479,31 @@ def check_html(report: Report) -> dict[Path, PageParser]:
         local_styles = [href for href in parser.stylesheets if urlsplit(href).path == "/assets/css/site.css"]
         if len(local_styles) != 1:
             report.error("Expected exactly one /assets/css/site.css stylesheet reference.", rel)
-        else:
-            version = parse_qs(urlsplit(local_styles[0]).query).get("v", [])
-            if len(version) != 1 or not version[0]:
-                report.error("site.css reference must include exactly one non-empty ?v= cache key.", rel)
-            else:
-                stylesheet_versions[rel] = version[0]
 
-    if stylesheet_versions:
-        unique_versions = sorted(set(stylesheet_versions.values()))
+        for href in parser.stylesheets:
+            css_asset = urlsplit(href).path
+            if css_asset.startswith("/assets/css/"):
+                version = parse_qs(urlsplit(href).query).get("v", [])
+                if len(version) != 1 or not version[0]:
+                    report.error(f"{css_asset} reference must include exactly one non-empty ?v= cache key.", rel)
+                else:
+                    asset_versions.setdefault(css_asset, {})[rel] = version[0]
+
+        for script in parser.executable_scripts:
+            src = script.get("src", "")
+            js_asset = urlsplit(src).path
+            if js_asset.startswith("/assets/js/"):
+                version = parse_qs(urlsplit(src).query).get("v", [])
+                if len(version) != 1 or not version[0]:
+                    report.error(f"{js_asset} reference must include exactly one non-empty ?v= cache key.", rel)
+                else:
+                    asset_versions.setdefault(js_asset, {})[rel] = version[0]
+
+    for asset_path, versions_by_page in sorted(asset_versions.items()):
+        unique_versions = sorted(set(versions_by_page.values()))
         if len(unique_versions) != 1:
-            details = ", ".join(f"{path}={version}" for path, version in sorted(stylesheet_versions.items()))
-            report.error(f"Mixed site.css cache versions: {details}")
+            details = ", ".join(f"{path}={version}" for path, version in sorted(versions_by_page.items()))
+            report.error(f"Mixed {asset_path} cache versions: {details}")
 
     published = {relative(path) for path in published_html_files()}
     for rel in sorted(published):
@@ -527,7 +562,7 @@ def check_html(report: Report) -> dict[Path, PageParser]:
 
     report.passed("HTML structure, metadata, accessibility basics and internal references")
     report.passed("JSON-LD syntax and canonical/Open Graph URL consistency")
-    report.passed("Single stylesheet cache version across all HTML files")
+    report.passed("Single cache version across all versioned /assets/css/ and /assets/js/ files")
     return parsed
 
 
@@ -757,28 +792,37 @@ def check_cloudflare_infrastructure(report: Report) -> None:
                     Path("_headers"),
                 )
 
-            for asset_rule in ("/assets/fonts/*", "/assets/css/*", "/assets/img/*"):
+            for asset_rule in ("/assets/fonts/*", "/assets/css/*", "/assets/js/*", "/assets/img/*"):
                 if asset_rule not in headers_content:
                     report.error(
                         f"_headers must include an explicit cache policy for {asset_rule}.",
                         Path("_headers"),
                     )
 
-    css_path = ROOT / "assets/css/site.css"
-    if css_path.is_file():
+    css_files = sorted((ROOT / "assets/css").glob("*.css"))
+    found_site_fonts = False
+    for css_path in css_files:
+        css_rel = relative(css_path)
         css_text = css_path.read_text(encoding="utf-8")
+        if "/vitachart/app/assets/" in css_text:
+            report.error(
+                f"{css_rel} must not couple directly to hashed /vitachart/app/assets/ files.",
+                css_rel,
+            )
         font_urls = re.findall(r"url\(['\"](/assets/fonts/[^'\"]+)['\"]\)", css_text)
-        if not font_urls:
-            report.error("site.css does not declare any self-hosted /assets/fonts/ @font-face URLs.", Path("assets/css/site.css"))
+        if css_path.name == "site.css" and font_urls:
+            found_site_fonts = True
         for font_url in font_urls:
             if not (ROOT / font_url.lstrip("/")).is_file():
-                report.error(f"Missing self-hosted font file referenced in site.css: {font_url}", Path("assets/css/site.css"))
+                report.error(f"Missing self-hosted font file referenced in {css_rel}: {font_url}", css_rel)
+    if not found_site_fonts:
+        report.error("site.css does not declare any self-hosted /assets/fonts/ @font-face URLs.", Path("assets/css/site.css"))
 
     mailto_pattern = re.compile(
         r"<!--email_off-->\s*<a\b[^>]*href=\"mailto:hello@diogobronzesilva\.com\"[^>]*>.*?</a>\s*<!--/email_off-->",
         re.DOTALL,
     )
-    for page in (Path("contact/index.html"), Path("work/index.html")):
+    for page in (Path("contact/index.html"), Path("contact/pt/index.html"), Path("work/index.html"), Path("work/pt/index.html")):
         try:
             content = (ROOT / page).read_text(encoding="utf-8")
         except OSError as exc:
