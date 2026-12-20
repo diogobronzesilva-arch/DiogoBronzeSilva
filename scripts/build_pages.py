@@ -16,7 +16,7 @@ def main():
     subprocess.run([sys.executable, str(ROOT / "scripts/check_site.py")], check=True)
     OUTPUT.mkdir()
     for name in ("assets", "work", "projects", "vitachart", "notes", "contact", "pt"):
-        shutil.copytree(ROOT / name, OUTPUT / name)
+        shutil.copytree(ROOT / name, OUTPUT / name, ignore=shutil.ignore_patterns(".DS_Store", "._*"))
     (OUTPUT / "notes/_template.html").unlink(missing_ok=True)
     for name in ("index.html", "404.html", "favicon.ico", "feed.xml", "sitemap.xml",
                  "robots.txt", "llms.txt", "llms-full.txt", "_headers"):

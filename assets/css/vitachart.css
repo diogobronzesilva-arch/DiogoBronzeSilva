@@ -1,7 +1,7 @@
-@font-face { font-family: 'VitaChart Sans'; src: url('/vitachart/app/assets/plus-jakarta-sans-latin-400-normal-Dhut76fR.woff2') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
-@font-face { font-family: 'VitaChart Sans'; src: url('/vitachart/app/assets/plus-jakarta-sans-latin-600-normal-DLTa1BUW.woff2') format('woff2'); font-style: normal; font-weight: 600; font-display: swap; }
-@font-face { font-family: 'VitaChart Editorial'; src: url('/vitachart/app/assets/cormorant-garamond-latin-400-normal-B-1hWBU7.woff2') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
-@font-face { font-family: 'VitaChart Editorial'; src: url('/vitachart/app/assets/cormorant-garamond-latin-600-normal-Co1r35X9.woff2') format('woff2'); font-style: normal; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'VitaChart Sans'; src: url('/assets/fonts/plus-jakarta-sans-latin-400-normal.woff2') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'VitaChart Sans'; src: url('/assets/fonts/plus-jakarta-sans-latin-600-normal.woff2') format('woff2'); font-style: normal; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'VitaChart Editorial'; src: url('/assets/fonts/cormorant-garamond-latin-400-normal.woff2') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'VitaChart Editorial'; src: url('/assets/fonts/cormorant-garamond-latin-600-normal.woff2') format('woff2'); font-style: normal; font-weight: 600; font-display: swap; }
 .vitachart-marketing { background: #FAF7F2; color: #2C2520; }
 .vc-page { --vc-sans: 'VitaChart Sans', sans-serif; --vc-serif: 'VitaChart Editorial', Georgia, serif; padding-block: 3.5rem 2rem; font: 400 .9375rem/1.7 var(--vc-sans); font-variant-numeric: tabular-nums; }
 .vc-page h1, .vc-page h2, .vc-page h3 { color: #2C2520; }
@@ -35,18 +35,18 @@
 .vc-tours button { display: flex; align-items: center; width: 100%; gap: .85rem; min-height: 4.4rem; padding: .8rem; border: 1px solid transparent; border-radius: 1rem; background: transparent; text-align: left; color: #2C2520; cursor: pointer; font-family: var(--vc-sans); user-select: none; transition: background 200ms,transform 200ms cubic-bezier(.22,1,.36,1); }
 .vc-tours button:hover { background: #F4EFE8; }
 .vc-tours button[aria-pressed="true"] { background: #fff; border-color: #EAE2D8B3; box-shadow: 0 6px 24px -4px #2C25200D; }
-.vc-tour-number { color: #B86B52; font-size: .7rem; flex-shrink: 0; }
+.vc-tour-number { color: #9A513A; font-size: .7rem; flex-shrink: 0; }
 .vc-tours strong, .vc-tours small { display: block; }
 .vc-tours strong { font-size: .875rem; font-weight: 600; margin-bottom: .2rem; }
 .vc-tours small { font-size: .72rem; color: #6E5D4F; line-height: 1.65; }
-.vc-tour-arrow { margin-left: auto; color: #B86B52; font-size: 1rem; flex-shrink: 0; }
+.vc-tour-arrow { margin-left: auto; color: #9A513A; font-size: 1rem; flex-shrink: 0; }
 .vc-selectors { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin: 0 .5rem .9rem; }
 .vc-selectors label { display: block; font-size: .7rem; font-weight: 600; color: #6E5D4F; }
 .vc-selectors select { display: block; width: 100%; min-width: 0; min-height: 2.75rem; padding: .6rem; margin-top: .35rem; background: #fff; border: 1px solid #EAE2D8; border-radius: .75rem; color: #2C2520; font: 400 .85rem var(--vc-sans); }
 .vc-benefits { padding-block: 3rem 2rem; margin-top: 3rem; border-top: 1px solid #EAE2D8; }
 .vc-benefits-heading h2 { font: 400 2.5rem/1.1 var(--vc-serif); margin-bottom: 1.75rem; }
 .vc-benefit-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2rem; }
-.vc-benefit-mark { display: block; font-size: .7rem; color: #B86B52; margin-bottom: .7rem; }
+.vc-benefit-mark { display: block; font-size: .7rem; color: #9A513A; margin-bottom: .7rem; }
 .vc-benefit-grid h3 { font: 600 .9rem/1.5 var(--vc-sans); letter-spacing: 0; margin-bottom: .6rem; }
 .vc-benefit-grid p { font-size: .8rem; line-height: 1.8; color: #6E5D4F; margin: 0; }
 .vc-details { border-top: 1px solid #EAE2D8; color: #6E5D4F; padding-block: .25rem; }

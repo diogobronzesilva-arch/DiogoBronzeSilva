@@ -34,7 +34,8 @@ def main():
         draw.line((80,112,1120,112),fill='#CEC8BD',width=1)
         draw.multiline_text((76,166),title,font=serif,fill='#191814',spacing=4)
         draw.line((80,391,144,391),fill='#8A6A3C',width=3)
-        assert draw.textbbox((0,0),subtitle,font=sub)[2]<=1040
+        if draw.textbbox((0, 0), subtitle, font=sub)[2] > 1040:
+            raise ValueError(f"Subtitle too wide for card '{slug}': {subtitle}")
         draw.text((80,418),subtitle,font=sub,fill='#56534C')
         draw.text((80,482),detail,font=small,fill='#746E63')
         draw.text((80,560),'DIOGOBRONZESILVA.COM',font=small,fill='#746E63')

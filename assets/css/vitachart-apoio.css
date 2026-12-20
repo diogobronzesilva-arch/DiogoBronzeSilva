@@ -14,59 +14,60 @@
   font-display: swap;
 }
 
-:root {
+@font-face {
+  font-family: Sans;
+  src: url('/assets/fonts/plus-jakarta-sans-latin-700-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+.vitachart-support {
   --linho: #FAF7F2;
   --encastrada: #F4EFE8;
   --branco: #FFFFFF;
   --espresso: #2C2520;
   --taupe: #6E5D4F;
-  --terracota: #B86B52;
-  --salva: #5B8266;
+  --terracota: #9A513A;
+  --salva: #466950;
   --linha: rgba(234,226,216,.7);
   --sombra: 0 6px 24px -4px rgba(44,37,32,.05);
   --spring: cubic-bezier(.22,1,.36,1);
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 28px;
-}
-
-body {
   margin: 0;
   background: var(--linho);
   color: var(--espresso);
-  font-family: Sans,system-ui,sans-serif;
+}
+
+html:has(body.vitachart-support) {
+  scroll-padding-top: 28px;
+}
+
+.vitachart-support .wrap {
+  width: min(1040px, calc(100% - 48px));
+  margin: 0 auto;
+  font-family: Sans, system-ui, sans-serif;
   font-size: 15px;
   line-height: 1.8;
   font-variant-numeric: tabular-nums;
 }
 
-a {
+.vitachart-support .wrap a {
   color: var(--terracota);
   text-underline-offset: 4px;
 }
 
-a:focus-visible,summary:focus-visible {
+.vitachart-support .wrap a:focus-visible,
+.vitachart-support .wrap summary:focus-visible {
   outline: 3px solid var(--terracota);
   outline-offset: 5px;
 }
 
-.wrap {
-  width: min(1040px,calc(100% - 48px));
-  margin: 0 auto;
-}
-
-.hero {
+.vitachart-support .hero {
   padding: 64px 0 42px;
   max-width: 770px;
 }
 
-.eyebrow {
+.vitachart-support .eyebrow {
   margin: 0 0 14px;
   color: var(--taupe);
   font-size: 10px;
@@ -75,48 +76,50 @@ a:focus-visible,summary:focus-visible {
   text-transform: uppercase;
 }
 
-h1,h2,h3 {
-  font-family: Editorial,Georgia,serif;
+.vitachart-support .wrap h1,
+.vitachart-support .wrap h2,
+.vitachart-support .wrap h3 {
+  font-family: Editorial, Georgia, serif;
   font-weight: 400;
   line-height: 1.08;
   letter-spacing: -.8px;
 }
 
-h1 {
-  font-size: clamp(48px,7vw,74px);
+.vitachart-support .wrap h1 {
+  font-size: clamp(48px, 7vw, 74px);
   margin: 0 0 22px;
 }
 
-h2 {
+.vitachart-support .wrap h2 {
   font-size: 38px;
   margin: 0 0 18px;
 }
 
-h3 {
+.vitachart-support .wrap h3 {
   font-size: 26px;
   margin: 0 0 12px;
   letter-spacing: -.3px;
 }
 
-p {
+.vitachart-support .wrap p {
   margin: 0 0 16px;
 }
 
-.lead {
+.vitachart-support .lead {
   font-size: 17px;
   line-height: 1.8;
   color: var(--taupe);
   max-width: 680px;
 }
 
-.actions {
+.vitachart-support .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 26px;
 }
 
-.button {
+.vitachart-support .wrap .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -130,82 +133,82 @@ p {
   font-size: 12px;
   font-weight: 700;
   user-select: none;
-  transition: transform .35s var(--spring),box-shadow .35s var(--spring);
+  transition: transform .35s var(--spring), box-shadow .35s var(--spring);
 }
 
-.button:hover {
-  box-shadow: 0 5px 18px -6px rgba(184,107,82,.4);
+.vitachart-support .wrap .button:hover {
+  box-shadow: 0 5px 18px -6px rgba(154,81,58,.4);
   transform: translateY(-1px);
 }
 
-.button:active {
+.vitachart-support .wrap .button:active {
   transform: scale(.97);
 }
 
-.button.secondary {
+.vitachart-support .wrap .button.secondary {
   background: var(--branco);
   border-color: var(--linha);
   color: var(--taupe);
 }
 
-.section {
+.vitachart-support .section {
   padding: 32px 0;
 }
 
-.intro {
+.vitachart-support .intro {
   color: var(--taupe);
   max-width: 720px;
 }
 
-.surface-card {
+.vitachart-support .surface-card {
   background: var(--branco);
   border: 1px solid var(--linha);
   box-shadow: var(--sombra);
   border-radius: 24px;
 }
 
-.areas {
+.vitachart-support .areas {
   display: grid;
-  grid-template-columns: repeat(4,1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 14px;
   margin-top: 24px;
 }
 
-.area {
+.vitachart-support .area {
   padding: 24px 20px;
 }
 
-.area h3 {
+.vitachart-support .area h3 {
   font-size: 28px;
 }
 
-.area p {
+.vitachart-support .area p {
   font-size: 12px;
   line-height: 1.8;
   color: var(--taupe);
   margin: 0;
 }
 
-.routine {
+.vitachart-support .routine {
   padding: 30px;
   margin-top: 20px;
 }
 
-.routine h3 {
+.vitachart-support .routine h3 {
   font-size: 28px;
 }
 
-ol {
+.vitachart-support .wrap ol {
   padding-left: 22px;
   margin: 0;
 }
 
-li {
+.vitachart-support .wrap li {
   padding-left: 5px;
   margin: 10px 0;
 }
 
-.saved {
+.vitachart-support .saved {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -214,35 +217,38 @@ li {
   white-space: nowrap;
 }
 
-.saved::before {
+.vitachart-support .saved::before {
   content: '✓';
   font-size: 12px;
 }
 
-.columns {
+.vitachart-support .columns {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
 }
 
-.panel {
+.vitachart-support .panel {
   padding: 28px;
 }
 
-.panel p:last-child,.panel ol:last-child {
+.vitachart-support .panel p:last-child,
+.vitachart-support .panel ol:last-child {
   margin-bottom: 0;
 }
 
-.panel p,.panel li {
+.vitachart-support .panel p,
+.vitachart-support .panel li {
   font-size: 13px;
   color: var(--taupe);
 }
 
-.panel strong,.routine strong {
+.vitachart-support .panel strong,
+.vitachart-support .routine strong {
   color: var(--espresso);
 }
 
-.panel .path {
+.vitachart-support .panel .path {
   padding: 14px 16px;
   background: var(--encastrada);
   border-radius: 13px;
@@ -252,44 +258,45 @@ li {
   overflow-wrap: anywhere;
 }
 
-.subtle {
+.vitachart-support .subtle {
   font-size: 12px;
   color: var(--taupe);
 }
 
-.restore {
+.vitachart-support .restore {
   margin-top: 20px;
   padding: 28px;
   background: var(--encastrada);
   border-radius: 24px;
 }
 
-.restore p,.restore li {
+.vitachart-support .restore p,
+.vitachart-support .restore li {
   font-size: 13px;
   color: var(--taupe);
 }
 
-.restore h3 {
+.vitachart-support .restore h3 {
   margin-bottom: 18px;
 }
 
-.separate {
+.vitachart-support .separate {
   margin-top: 20px;
   padding-top: 18px;
   border-top: 1px solid var(--linha);
 }
 
-.faq {
+.vitachart-support .faq {
   display: grid;
   gap: 10px;
   margin-top: 22px;
 }
 
-details {
+.vitachart-support .wrap details {
   padding: 0 24px;
 }
 
-summary {
+.vitachart-support .wrap summary {
   padding: 20px 28px 20px 0;
   color: var(--espresso);
   font-size: 13px;
@@ -301,11 +308,11 @@ summary {
   list-style: none;
 }
 
-summary::-webkit-details-marker {
+.vitachart-support .wrap summary::-webkit-details-marker {
   display: none;
 }
 
-summary::after {
+.vitachart-support .wrap summary::after {
   content: '+';
   position: absolute;
   right: 0;
@@ -316,18 +323,18 @@ summary::after {
   line-height: 1;
 }
 
-details[open] summary::after {
+.vitachart-support .wrap details[open] summary::after {
   content: '−';
 }
 
-details p {
+.vitachart-support .wrap details p {
   font-size: 13px;
   color: var(--taupe);
   padding-right: 16px;
   margin: 0 0 22px;
 }
 
-.contact {
+.vitachart-support .contact {
   display: flex;
   gap: 24px;
   justify-content: space-between;
@@ -336,19 +343,19 @@ details p {
   margin: 30px 0 38px;
 }
 
-.contact h2 {
+.vitachart-support .contact h2 {
   font-size: 34px;
   margin-bottom: 10px;
 }
 
-.contact p {
+.vitachart-support .contact p {
   font-size: 13px;
   color: var(--taupe);
   max-width: 570px;
   margin: 0;
 }
 
-.wrap > footer {
+.vitachart-support .wrap > footer {
   padding: 26px 0 36px;
   border-top: 1px solid var(--linha);
   color: var(--taupe);
@@ -356,120 +363,121 @@ details p {
   line-height: 1.9;
 }
 
-.wrap > footer p {
+.vitachart-support .wrap > footer p {
   max-width: 810px;
   margin-bottom: 12px;
 }
 
-.wrap > footer a {
+.vitachart-support .wrap > footer a {
   color: var(--taupe);
 }
 
-@media(max-width:760px) {
-  .areas {
-    grid-template-columns: repeat(2,1fr);
+.vitachart-support .eyebrow a {
+  color: var(--espresso);
+}
+
+@media (max-width: 760px) {
+  .vitachart-support .areas {
+    grid-template-columns: repeat(2, 1fr);
   }
-  .columns {
+  .vitachart-support .columns {
     grid-template-columns: 1fr;
   }
-  .hero {
+  .vitachart-support .hero {
     padding-top: 44px;
   }
-  .contact {
+  .vitachart-support .contact {
     flex-direction: column;
     align-items: flex-start;
   }
-  .section {
+  .vitachart-support .section {
     padding: 24px 0;
   }
 }
 
-@media(max-width:440px) {
-  .wrap {
+@media (max-width: 440px) {
+  .vitachart-support .wrap {
     width: calc(100% - 32px);
   }
-  .hero {
+  .vitachart-support .hero {
     padding-bottom: 26px;
   }
-  h1 {
+  .vitachart-support .wrap h1 {
     font-size: 48px;
   }
-  h2 {
+  .vitachart-support .wrap h2 {
     font-size: 34px;
   }
-  .areas {
+  .vitachart-support .areas {
     gap: 10px;
   }
-  .area {
+  .vitachart-support .area {
     padding: 21px 16px;
   }
-  .area h3 {
+  .vitachart-support .area h3 {
     font-size: 26px;
   }
-  .routine,.panel,.restore,.contact {
+  .vitachart-support .routine,
+  .vitachart-support .panel,
+  .vitachart-support .restore,
+  .vitachart-support .contact {
     padding: 24px;
   }
-  .actions .button {
+  .vitachart-support .actions .button {
     width: 100%;
   }
-  .lead {
+  .vitachart-support .lead {
     font-size: 15px;
   }
 }
 
-@media(prefers-reduced-motion:reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .button {
+@media (prefers-reduced-motion: reduce) {
+  .vitachart-support .wrap .button {
     transition: none;
   }
 }
 
 @media print {
-  body {
+  .vitachart-support {
     background: white;
+  }
+  .vitachart-support .wrap {
+    width: 100%;
     font-size: 10pt;
   }
-  .wrap {
-    width: 100%;
-  }
-  .masthead, .actions {
+  .vitachart-support .actions {
     display: none;
   }
-  .hero {
+  .vitachart-support .hero {
     padding: 24px 0;
   }
-  h1 {
+  .vitachart-support .wrap h1 {
     font-size: 40pt;
   }
-  h2 {
+  .vitachart-support .wrap h2 {
     font-size: 24pt;
   }
-  .section {
+  .vitachart-support .section {
     padding: 15px 0;
   }
-  .surface-card {
+  .vitachart-support .surface-card {
     box-shadow: none;
     break-inside: avoid;
   }
-  .columns,.areas {
+  .vitachart-support .columns,
+  .vitachart-support .areas {
     gap: 12px;
   }
-  .contact {
+  .vitachart-support .contact {
     break-inside: avoid;
   }
-  details p {
+  .vitachart-support .wrap details p {
     display: block;
   }
-  summary::after {
+  .vitachart-support .wrap summary::after {
     display: none;
   }
-  .wrap > footer {
+  .vitachart-support .wrap > footer {
     font-size: 8pt;
   }
-}
-
-.eyebrow a {
-  color: var(--espresso);
 }

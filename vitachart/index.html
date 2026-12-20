@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -120,10 +120,9 @@
 </script>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/newsreader-regular.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-sans-regular.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/newsreader-italic.woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=20261121-2">
-<script src="/assets/js/vitachart-demo.js?v=20261120-3" defer></script>
-<link rel="stylesheet" href="/assets/css/vitachart.css?v=20261120-1">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261220-1">
+<script src="/assets/js/vitachart-demo.js?v=20261220-1" defer></script>
+<link rel="stylesheet" href="/assets/css/vitachart.css?v=20261220-1">
 <link rel="alternate" hreflang="en-GB" href="https://diogobronzesilva.com/vitachart/">
 <link rel="alternate" hreflang="pt-PT" href="https://diogobronzesilva.com/vitachart/pt/">
 <link rel="alternate" hreflang="es" href="https://diogobronzesilva.com/vitachart/es/">
@@ -200,7 +199,7 @@
     </div>
 
     <section class="vc-benefits" aria-labelledby="benefits-title">
-      <div class="vc-benefits-heading"><p class="vc-eyebrow">Why choose VitaChart</p><h2>More control over your diary.</h2></div>
+      <div class="vc-benefits-heading"><p class="vc-eyebrow">Why choose VitaChart</p><h2 id="benefits-title">More control over your diary.</h2></div>
       <div class="vc-benefit-grid">
         <div><span class="vc-benefit-mark" aria-hidden="true">01</span><h3>Works offline</h3><p>Record and review your diary in the app, even without an internet connection. No online account required.</p></div>
         <div><span class="vc-benefit-mark" aria-hidden="true">02</span><h3>Private by design</h3><p>Your records stay on your device, with no automatic sharing with third parties. Protect exported backups with a password. No advertising or tracking.</p></div>
@@ -216,213 +215,8 @@
       <p>Would you like to try the app on your phone? <!--email_off--><a class="link" href="mailto:hello@diogobronzesilva.com?subject=VitaChart%20%E2%80%94%20Try%20the%20app">Get in touch</a><!--/email_off-->. Invited testing is free.</p>
       <p class="vc-detail-links"><a class="link" href="/projects/vitachart/">The story behind the project</a><a class="link" href="/vitachart/app/privacy-en.html" hreflang="en-GB">Privacy</a><a class="link" href="/assets/docs/vitachart-sample-consultation-chart.pdf" target="_blank" rel="noopener">Sample PDF · 28 days ↗</a><a class="link" href="/assets/docs/vitachart-sample-47-days.pdf" target="_blank" rel="noopener">Sample PDF · 47 days ↗</a></p></div>
     </details>
-<details class="demo-static-fallback vc-details" lang="en">
-        <summary lang="en">Earlier reference reports (28 and 47 days)</summary><p>For invited testers, these earlier examples match the archived PDFs. Use the live demo above for the current Creighton and Billings charts.</p>
-        <p class="demo-introduction">This reference view transcribes the earlier Creighton reports. The current Billings report is available from Cycle in the live demo.</p>
-
-      <div class="demo-toolbar">
-        <div class="demo-cycle-picker" role="group" aria-label="Choose a sample cycle" hidden>
-          <button type="button" data-cycle="28" aria-pressed="true" aria-controls="sample-cycle">28-day example</button>
-          <button type="button" data-cycle="47" aria-pressed="false" aria-controls="sample-cycle">47-day example</button>
-        </div>
-        <div class="demo-style-picker" role="group" aria-label="Choose charting notation style" hidden>
-          <button type="button" data-style="CREIGHTON" aria-pressed="true" aria-controls="sample-cycle">Standardized Code (Creighton / NaPro &middot; P)</button>
-          <button type="button" data-style="BILLINGS" aria-pressed="false" aria-controls="sample-cycle">Vulvar Sensation (Billings / BOM &middot; &times;)</button>
-        </div>
-      </div>
-      <div id="sample-cycle">
-        <dl class="demo-cycle-summary">
-          <div><dt>Cycle dates</dt><dd id="cycle-dates">01 Aug – 28 Aug 2026</dd></div>
-          <div><dt>Actual cycle length</dt><dd id="cycle-length">28 days</dd></div>
-          <div><dt>Days with sign observations</dt><dd id="cycle-recorded">27 of 28</dd></div>
-          <div><dt>Active notation</dt><dd id="cycle-notation">Standardized Code (Peak P)</dd></div>
-        </dl>
-        <p class="demo-help" id="demo-help">Choose a day, or use the arrow keys within the chart. Day 8 shows a temperature entry without a sign observation. Days 16–18 show a 3-over-6 basal temperature shift (+0.40 °C) alongside the post-Peak count (1, 2, 3).</p>
-        <div class="demo-days" id="timelineStrip" tabindex="-1" role="group" aria-label="Choose an example day" aria-describedby="demo-help">
-<button type="button" class="demo-day" disabled data-day="1" aria-label="Day 1, 01 Aug, M" aria-pressed="false" aria-controls="deckGrid" tabindex="-1">
-              <span class="demo-day-number">1<small>01 Aug</small></span>
-              <span class="demo-stamp demo-stamp--red" aria-hidden="true"></span>
-              <span class="demo-code">M</span><span class="demo-temperature">36.25 °C</span>
-            </button>
-<button type="button" class="demo-day" disabled data-day="2" aria-label="Day 2, 02 Aug, M" aria-pressed="false" aria-controls="deckGrid" tabindex="-1">
-              <span class="demo-day-number">2<small>02 Aug</small></span>
-              <span class="demo-stamp demo-stamp--red" aria-hidden="true"></span>
-              <span class="demo-code">M</span><span class="demo-temperature">36.25 °C</span>
-            </button>
-<button type="button" class="demo-day" disabled data-day="3" aria-label="Day 3, 03 Aug, M" aria-pressed="false" aria-controls="deckGrid" tabindex="-1">
-              <span class="demo-day-number">3<small>03 Aug</small></span>
-              <span class="demo-stamp demo-stamp--red" aria-hidden="true"></span>
-              <span class="demo-code">M</span><span class="demo-temperature">36.25 °C</span>
-            </button>
-<button type="button" class="demo-day" disabled data-day="4" aria-label="Day 4, 04 Aug, M" aria-pressed="false" aria-controls="deckGrid" tabindex="-1">
-              <span class="demo-day-number">4<small>04 Aug</small></span>
-              <span class="demo-stamp demo-stamp--red" aria-hidden="true"></span>
-              <span class="demo-code">M</span><span class="demo-temperature">36.25 °C</span>
-            </button>
-<button type="button" class="demo-day" disabled data-day="5" aria-label="Day 5, 05 Aug, 0 AD" aria-pressed="false" aria-controls="deckGrid" tabindex="-1">
-              <span class="demo-day-number">5<small>05 Aug</small></span>
-              <span class="demo-stamp demo-stamp--green" aria-hidden="true"></span>
-              <span class="demo-code">0 AD</span><span class="demo-temperature">36.25 °C</span>
-            </button>
-<button type="button" class="demo-day" disabled data-day="6" aria-label="Day 6, 06 Aug, 0 AD" aria-pressed="false" aria-controls="deckGrid" tabindex="-1">
-              <span class="demo-day-number">6<small>06 Aug</small></span>
-              <span class="demo-stamp demo-stamp--green" aria-hidden="true"></span>
-              <span class="demo-code">0 AD</span><span class="demo-temperature">36.25 °C</span>
-            </button>
-<button type="button" class="demo-day" disabled data-day="7" aria-label="Day 7, 07 Aug, 0 AD" aria-pressed="false" aria-controls="deckGrid" tabindex="-1">
-              <span class="demo-day-number">7<small>07 Aug</small></span>
-              <span class="demo-stamp demo-stamp--green" aria-hidden="true"></span>
-              <span class="demo-code">0 AD</span><span class="demo-temperature">36.25 °C</span>
-            </button>
-<button type="button" class="demo-day" disabled data-day="8" aria-label="Day 8, 08 Aug, no sign observation" aria-pressed="false" aria-controls="deckGrid" tabindex="-1">
-              <span class="demo-day-number">8<small>08 Aug</small></span>
-              <span class="demo-stamp demo-stamp--unknown" aria-hidden="true"></span>
-              <span class="demo-code">Not recorded</span><span class="demo-temperature">36.25 °C</span>
-            </button>
-<button type="button" class="demo-day" disabled data-day="9" aria-label="Day 9, 09 Aug, 0 AD" aria-pressed="false" aria-controls="deckGrid" tabindex="-1">
-              <span class="demo-day-number">9<small>09 Aug</small></span>
-              <span class="demo-stamp demo-stamp--green" aria-hidden="true"></span>
-              <span class="demo-code">0 AD</span><span class="demo-temperature">36.25 °C</span>
-            </button>
-<button type="button" class="demo-day" disabled data-day="10" aria-label="Day 10, 10 Aug, 0 AD" aria-pressed="false" aria-controls="deckGrid" tabindex="-1">
-              <span class="demo-day-number">10<small>10 Aug</small></span>
-              <span class="demo-stamp demo-stamp--green" aria-hidden="true">?</span>
-              <span class="demo-code">0 AD</span><span class="demo-temperature">36.25 °C</span>
-            </button>
-<button type="button" class="demo-day" disabled data-day="11" aria-label="Day 11, 11 Aug, 0 AD" aria-pressed="false" aria-controls="deckGrid" tabindex="-1">
-              <span class="demo-day-number">11<small>11 Aug</small></span>
-              <span class="demo-stamp demo-stamp--green" aria-hidden="true"></span>
-              <span class="demo-code">0 AD</span><span class="demo-temperature">36.25 °C</span>
-            </button>
-<button type="button" class="demo-day" disabled data-day="12" aria-label="Day 12, 12 Aug, 10KL AD" aria-pressed="false" aria-controls="deckGrid" tabindex="-1">
-              <span class="demo-day-number">12<small>12 Aug</small></span>
-              <span class="demo-stamp demo-stamp--white" aria-hidden="true"></span>
-              <span class="demo-code">10KL AD</span><span class="demo-temperature">36.25 °C</span>
-            </button>
-<button type="button" class="demo-day" disabled data-day="13" aria-label="Day 13, 13 Aug, 10KL AD" aria-pressed="false" aria-controls="deckGrid" tabindex="-1">
-              <span class="demo-day-number">13<small>13 Aug</small></span>
-              <span class="demo-stamp demo-stamp--white" aria-hidden="true"></span>
-              <span class="demo-code">10KL AD</span><span class="demo-temperature">36.25 °C</span>
-            </button>
-<button type="button" class="demo-day" disabled data-day="14" aria-label="Day 14, 14 Aug, 10KL AD" aria-pressed="false" aria-controls="deckGrid" tabindex="-1">
-              <span class="demo-day-number">14<small>14 Aug</small></span>
-              <span class="demo-stamp demo-stamp--white" aria-hidden="true"></span>
-              <span class="demo-code">10KL AD</span><span class="demo-temperature">36.25 °C</span>
-            </button>
-<button type="button" class="demo-day" disabled data-day="15" aria-label="Day 15, 15 Aug, 10KL AD" aria-pressed="true" aria-controls="deckGrid" tabindex="0">
-              <span class="demo-day-number">15<small>15 Aug</small></span>
-              <span class="demo-stamp demo-stamp--white" aria-hidden="true">P</span>
-              <span class="demo-code">10KL AD</span><span class="demo-temperature">36.25 °C</span>
-            </button>
-<button type="button" class="demo-day" disabled data-day="16" aria-label="Day 16, 16 Aug, 0 AD" aria-pressed="false" aria-controls="deckGrid" tabindex="-1">
-              <span class="demo-day-number">16<small>16 Aug</small></span>
-              <span class="demo-stamp demo-stamp--green" aria-hidden="true">1</span>
-              <span class="demo-code">0 AD</span><span class="demo-temperature">36.65 °C</span>
-            </button>
-<button type="button" class="demo-day" disabled data-day="17" aria-label="Day 17, 17 Aug, 0 AD" aria-pressed="false" aria-controls="deckGrid" tabindex="-1">
-              <span class="demo-day-number">17<small>17 Aug</small></span>
-              <span class="demo-stamp demo-stamp--green" aria-hidden="true">2</span>
-              <span class="demo-code">0 AD</span><span class="demo-temperature">36.65 °C</span>
-            </button>
-<button type="button" class="demo-day" disabled data-day="18" aria-label="Day 18, 18 Aug, 0 AD" aria-pressed="false" aria-controls="deckGrid" tabindex="-1">
-              <span class="demo-day-number">18<small>18 Aug</small></span>
-              <span class="demo-stamp demo-stamp--green" aria-hidden="true">3</span>
-              <span class="demo-code">0 AD</span><span class="demo-temperature">36.65 °C</span>
-            </button>
-<button type="button" class="demo-day" disabled data-day="19" aria-label="Day 19, 19 Aug, 0 AD" aria-pressed="false" aria-controls="deckGrid" tabindex="-1">
-              <span class="demo-day-number">19<small>19 Aug</small></span>
-              <span class="demo-stamp demo-stamp--green" aria-hidden="true"></span>
-              <span class="demo-code">0 AD</span><span class="demo-temperature">36.65 °C</span>
-            </button>
-<button type="button" class="demo-day" disabled data-day="20" aria-label="Day 20, 20 Aug, 0 AD" aria-pressed="false" aria-controls="deckGrid" tabindex="-1">
-              <span class="demo-day-number">20<small>20 Aug</small></span>
-              <span class="demo-stamp demo-stamp--green" aria-hidden="true"></span>
-              <span class="demo-code">0 AD</span><span class="demo-temperature">36.65 °C</span>
-            </button>
-<button type="button" class="demo-day" disabled data-day="21" aria-label="Day 21, 21 Aug, 0 AD" aria-pressed="false" aria-controls="deckGrid" tabindex="-1">
-              <span class="demo-day-number">21<small>21 Aug</small></span>
-              <span class="demo-stamp demo-stamp--green" aria-hidden="true"></span>
-              <span class="demo-code">0 AD</span><span class="demo-temperature">36.65 °C</span>
-            </button>
-<button type="button" class="demo-day" disabled data-day="22" aria-label="Day 22, 22 Aug, 0 AD" aria-pressed="false" aria-controls="deckGrid" tabindex="-1">
-              <span class="demo-day-number">22<small>22 Aug</small></span>
-              <span class="demo-stamp demo-stamp--green" aria-hidden="true"></span>
-              <span class="demo-code">0 AD</span><span class="demo-temperature">36.65 °C</span>
-            </button>
-<button type="button" class="demo-day" disabled data-day="23" aria-label="Day 23, 23 Aug, 0 AD" aria-pressed="false" aria-controls="deckGrid" tabindex="-1">
-              <span class="demo-day-number">23<small>23 Aug</small></span>
-              <span class="demo-stamp demo-stamp--green" aria-hidden="true"></span>
-              <span class="demo-code">0 AD</span><span class="demo-temperature">36.65 °C</span>
-            </button>
-<button type="button" class="demo-day" disabled data-day="24" aria-label="Day 24, 24 Aug, 0 AD" aria-pressed="false" aria-controls="deckGrid" tabindex="-1">
-              <span class="demo-day-number">24<small>24 Aug</small></span>
-              <span class="demo-stamp demo-stamp--green" aria-hidden="true"></span>
-              <span class="demo-code">0 AD</span><span class="demo-temperature">36.65 °C</span>
-            </button>
-<button type="button" class="demo-day" disabled data-day="25" aria-label="Day 25, 25 Aug, 0 AD" aria-pressed="false" aria-controls="deckGrid" tabindex="-1">
-              <span class="demo-day-number">25<small>25 Aug</small></span>
-              <span class="demo-stamp demo-stamp--green" aria-hidden="true"></span>
-              <span class="demo-code">0 AD</span><span class="demo-temperature">36.65 °C</span>
-            </button>
-<button type="button" class="demo-day" disabled data-day="26" aria-label="Day 26, 26 Aug, 0 AD" aria-pressed="false" aria-controls="deckGrid" tabindex="-1">
-              <span class="demo-day-number">26<small>26 Aug</small></span>
-              <span class="demo-stamp demo-stamp--green" aria-hidden="true"></span>
-              <span class="demo-code">0 AD</span><span class="demo-temperature">36.65 °C</span>
-            </button>
-<button type="button" class="demo-day" disabled data-day="27" aria-label="Day 27, 27 Aug, 0 AD" aria-pressed="false" aria-controls="deckGrid" tabindex="-1">
-              <span class="demo-day-number">27<small>27 Aug</small></span>
-              <span class="demo-stamp demo-stamp--green" aria-hidden="true"></span>
-              <span class="demo-code">0 AD</span><span class="demo-temperature">36.65 °C</span>
-            </button>
-<button type="button" class="demo-day" disabled data-day="28" aria-label="Day 28, 28 Aug, 0 AD" aria-pressed="false" aria-controls="deckGrid" tabindex="-1">
-              <span class="demo-day-number">28<small>28 Aug</small></span>
-              <span class="demo-stamp demo-stamp--green" aria-hidden="true"></span>
-              <span class="demo-code">0 AD</span><span class="demo-temperature">36.65 °C</span>
-            </button>
-        </div>
-        <div class="demo-legend" aria-label="Chart legend">
-          <span><i class="demo-stamp demo-stamp--red" aria-hidden="true"></i>Bleeding</span>
-          <span><i class="demo-stamp demo-stamp--green" aria-hidden="true"></i>Dry / Basic Infertile Pattern (BIP)</span>
-          <span><i class="demo-stamp demo-stamp--white" aria-hidden="true"></i>Fertile / Mucus recorded</span>
-          <span><i class="demo-stamp demo-stamp--unknown" aria-hidden="true"></i>No sign observation</span>
-          <span id="demo-legend-peak">P (Creighton) or &times; (Billings) / 1, 2, 3: Peak &amp; post-Peak annotations</span>
-        </div>
-        <div class="demo-highlights" role="group" aria-label="Records worth exploring" hidden>
-          <span>Look closer:</span>
-          <button type="button" data-select-day="8">Day 8: no sign observation</button>
-          <button type="button" data-select-day="10">Day 10: a question</button>
-          <button type="button" data-select-day="15">Day 15: Peak Day (P / &times;)</button>
-          <button type="button" data-select-day="18">Day 18: 3rd post-Peak &amp; medication</button>
-        </div>
-
-        <section class="demo-observations" aria-labelledby="selectedDayTitle">
-          <div class="demo-record-heading">
-            <div><p class="label">Selected record</p><h3 id="selectedDayTitle" tabindex="-1">Day 15 &middot; 15 Aug 2026</h3></div>
-            <div class="demo-day-controls" role="group" aria-label="Move between days" hidden>
-              <button type="button" id="previous-day" aria-label="Previous day">&larr;</button>
-              <button type="button" id="next-day" aria-label="Next day">&rarr;</button>
-            </div>
-          </div>
-          <p id="selectedDaySummary" role="status" aria-live="polite" aria-atomic="true">Fictional day 15: code 10KL AD, 36.25 °C. P is an annotation from the sample report, for review.</p>
-          <dl class="demo-fields" id="deckGrid">
-            <div><dt id="field-code-label">Recorded code / sensation</dt><dd data-field="code">10KL AD</dd></div>
-            <div><dt>Billings / BOM notation</dt><dd data-field="billings">Slippery · Clear, stretchy strings (&times;)</dd></div>
-            <div><dt>Temperature</dt><dd data-field="temperature">36.25 °C</dd></div>
-            <div><dt>Sign observation</dt><dd data-field="observed">Recorded</dd></div>
-            <div><dt>Report annotation</dt><dd data-field="marker">P · Peak Day (for review)</dd></div>
-            <div><dt>Question for consultation</dt><dd data-field="question">None in this example</dd></div>
-            <div><dt>Medication note</dt><dd data-field="medication">None in this example</dd></div>
-            <div><dt>Other notes</dt><dd data-field="note">None in this example</dd></div>
-          </dl>
-          <p class="demo-record-back"><a class="link" href="#timelineStrip">Back to the chart &uarr;</a></p>
-        </section>
-        <noscript><p class="demo-note">The full 28-day chart and sample reports are available without JavaScript. Enable it to switch cycles, toggle between Standardized Code (P) and Vulvar Sensation (&times;) notations, and inspect individual records.</p></noscript>
-      </div>
-      <p class="demo-note">These archived reference examples are fixed transcriptions of fictional reports. They do not calculate fertility or save entries. Use the interactive application above to try recording. Automated interpretations in the app remain under validation.</p>
-      </details>
   </article>
 </main>
-<script type="application/json" id="vitachart-samples">{"28":{"length":28,"start":"2026-08-01","end":"2026-08-28","recorded":27,"pdf":"/assets/docs/vitachart-sample-consultation-chart.pdf","pdfSha256":"c3435335d7a50b31ff19b7171013ae6a4d5c22d203eb080404cf8cea04416f27","preview":"/assets/img/vitachart-report-28.webp","pages":1,"days":[{"day":1,"date":"2026-08-01","shortDate":"01 Aug","code":"M","temperature":"36.25","observed":true,"stamp":"red","marker":"","question":"","medication":"","note":""},{"day":2,"date":"2026-08-02","shortDate":"02 Aug","code":"M","temperature":"36.25","observed":true,"stamp":"red","marker":"","question":"","medication":"","note":""},{"day":3,"date":"2026-08-03","shortDate":"03 Aug","code":"M","temperature":"36.25","observed":true,"stamp":"red","marker":"","question":"","medication":"","note":""},{"day":4,"date":"2026-08-04","shortDate":"04 Aug","code":"M","temperature":"36.25","observed":true,"stamp":"red","marker":"","question":"","medication":"","note":""},{"day":5,"date":"2026-08-05","shortDate":"05 Aug","code":"0 AD","temperature":"36.25","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":6,"date":"2026-08-06","shortDate":"06 Aug","code":"0 AD","temperature":"36.25","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":7,"date":"2026-08-07","shortDate":"07 Aug","code":"0 AD","temperature":"36.25","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":8,"date":"2026-08-08","shortDate":"08 Aug","code":"","temperature":"36.25","observed":false,"stamp":"unknown","marker":"","question":"","medication":"","note":"Temperature recorded; no sign observation in this example."},{"day":9,"date":"2026-08-09","shortDate":"09 Aug","code":"0 AD","temperature":"36.25","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":10,"date":"2026-08-10","shortDate":"10 Aug","code":"0 AD","temperature":"36.25","observed":true,"stamp":"green","marker":"","question":"Fictional question to review at the consultation.","medication":"","note":""},{"day":11,"date":"2026-08-11","shortDate":"11 Aug","code":"0 AD","temperature":"36.25","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":12,"date":"2026-08-12","shortDate":"12 Aug","code":"10KL AD","temperature":"36.25","observed":true,"stamp":"white","marker":"","question":"","medication":"","note":""},{"day":13,"date":"2026-08-13","shortDate":"13 Aug","code":"10KL AD","temperature":"36.25","observed":true,"stamp":"white","marker":"","question":"","medication":"","note":""},{"day":14,"date":"2026-08-14","shortDate":"14 Aug","code":"10KL AD","temperature":"36.25","observed":true,"stamp":"white","marker":"","question":"","medication":"","note":""},{"day":15,"date":"2026-08-15","shortDate":"15 Aug","code":"10KL AD","temperature":"36.25","observed":true,"stamp":"white","marker":"P","question":"","medication":"","note":""},{"day":16,"date":"2026-08-16","shortDate":"16 Aug","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"1","question":"","medication":"","note":""},{"day":17,"date":"2026-08-17","shortDate":"17 Aug","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"2","question":"","medication":"","note":""},{"day":18,"date":"2026-08-18","shortDate":"18 Aug","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"3","question":"","medication":"Fictional medication note.","note":""},{"day":19,"date":"2026-08-19","shortDate":"19 Aug","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":20,"date":"2026-08-20","shortDate":"20 Aug","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":21,"date":"2026-08-21","shortDate":"21 Aug","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":22,"date":"2026-08-22","shortDate":"22 Aug","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":23,"date":"2026-08-23","shortDate":"23 Aug","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":24,"date":"2026-08-24","shortDate":"24 Aug","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":25,"date":"2026-08-25","shortDate":"25 Aug","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":26,"date":"2026-08-26","shortDate":"26 Aug","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":27,"date":"2026-08-27","shortDate":"27 Aug","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":28,"date":"2026-08-28","shortDate":"28 Aug","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""}]},"47":{"length":47,"start":"2026-08-29","end":"2026-10-14","recorded":46,"pdf":"/assets/docs/vitachart-sample-47-days.pdf","pdfSha256":"1a0937b6ded11f40362c8adf93464e49592726c071b4eccc52f88c2c3cc968e3","preview":"/assets/img/vitachart-report-47.webp","pages":2,"days":[{"day":1,"date":"2026-08-29","shortDate":"29 Aug","code":"M","temperature":"36.25","observed":true,"stamp":"red","marker":"","question":"","medication":"","note":""},{"day":2,"date":"2026-08-30","shortDate":"30 Aug","code":"M","temperature":"36.25","observed":true,"stamp":"red","marker":"","question":"","medication":"","note":""},{"day":3,"date":"2026-08-31","shortDate":"31 Aug","code":"M","temperature":"36.25","observed":true,"stamp":"red","marker":"","question":"","medication":"","note":""},{"day":4,"date":"2026-09-01","shortDate":"01 Sep","code":"M","temperature":"36.25","observed":true,"stamp":"red","marker":"","question":"","medication":"","note":""},{"day":5,"date":"2026-09-02","shortDate":"02 Sep","code":"0 AD","temperature":"36.25","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":6,"date":"2026-09-03","shortDate":"03 Sep","code":"0 AD","temperature":"36.25","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":7,"date":"2026-09-04","shortDate":"04 Sep","code":"0 AD","temperature":"36.25","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":8,"date":"2026-09-05","shortDate":"05 Sep","code":"","temperature":"36.25","observed":false,"stamp":"unknown","marker":"","question":"","medication":"","note":"Temperature recorded; no sign observation in this example."},{"day":9,"date":"2026-09-06","shortDate":"06 Sep","code":"0 AD","temperature":"36.25","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":10,"date":"2026-09-07","shortDate":"07 Sep","code":"0 AD","temperature":"36.25","observed":true,"stamp":"green","marker":"","question":"Fictional question to review at the consultation.","medication":"","note":""},{"day":11,"date":"2026-09-08","shortDate":"08 Sep","code":"0 AD","temperature":"36.25","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":12,"date":"2026-09-09","shortDate":"09 Sep","code":"10KL AD","temperature":"36.25","observed":true,"stamp":"white","marker":"","question":"","medication":"","note":""},{"day":13,"date":"2026-09-10","shortDate":"10 Sep","code":"10KL AD","temperature":"36.25","observed":true,"stamp":"white","marker":"","question":"","medication":"","note":""},{"day":14,"date":"2026-09-11","shortDate":"11 Sep","code":"10KL AD","temperature":"36.25","observed":true,"stamp":"white","marker":"","question":"","medication":"","note":""},{"day":15,"date":"2026-09-12","shortDate":"12 Sep","code":"10KL AD","temperature":"36.25","observed":true,"stamp":"white","marker":"P","question":"","medication":"","note":""},{"day":16,"date":"2026-09-13","shortDate":"13 Sep","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"1","question":"","medication":"","note":""},{"day":17,"date":"2026-09-14","shortDate":"14 Sep","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"2","question":"","medication":"","note":""},{"day":18,"date":"2026-09-15","shortDate":"15 Sep","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"3","question":"","medication":"Fictional medication note.","note":""},{"day":19,"date":"2026-09-16","shortDate":"16 Sep","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":20,"date":"2026-09-17","shortDate":"17 Sep","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":21,"date":"2026-09-18","shortDate":"18 Sep","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":22,"date":"2026-09-19","shortDate":"19 Sep","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":23,"date":"2026-09-20","shortDate":"20 Sep","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":24,"date":"2026-09-21","shortDate":"21 Sep","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":25,"date":"2026-09-22","shortDate":"22 Sep","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":26,"date":"2026-09-23","shortDate":"23 Sep","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":27,"date":"2026-09-24","shortDate":"24 Sep","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":28,"date":"2026-09-25","shortDate":"25 Sep","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":29,"date":"2026-09-26","shortDate":"26 Sep","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":30,"date":"2026-09-27","shortDate":"27 Sep","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":31,"date":"2026-09-28","shortDate":"28 Sep","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":32,"date":"2026-09-29","shortDate":"29 Sep","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":33,"date":"2026-09-30","shortDate":"30 Sep","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":34,"date":"2026-10-01","shortDate":"01 Oct","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":35,"date":"2026-10-02","shortDate":"02 Oct","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":36,"date":"2026-10-03","shortDate":"03 Oct","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":37,"date":"2026-10-04","shortDate":"04 Oct","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":38,"date":"2026-10-05","shortDate":"05 Oct","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":39,"date":"2026-10-06","shortDate":"06 Oct","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":40,"date":"2026-10-07","shortDate":"07 Oct","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":41,"date":"2026-10-08","shortDate":"08 Oct","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":42,"date":"2026-10-09","shortDate":"09 Oct","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":43,"date":"2026-10-10","shortDate":"10 Oct","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":44,"date":"2026-10-11","shortDate":"11 Oct","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":45,"date":"2026-10-12","shortDate":"12 Oct","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":46,"date":"2026-10-13","shortDate":"13 Oct","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""},{"day":47,"date":"2026-10-14","shortDate":"14 Oct","code":"0 AD","temperature":"36.65","observed":true,"stamp":"green","marker":"","question":"","medication":"","note":""}]}}</script>
 <footer class="colophon" lang="en"><div class="shell colophon__inner label"><span>Diogo Silva</span>
     <span class="colophon__links"><!--email_off--><a href="mailto:hello@diogobronzesilva.com">Email</a><!--/email_off--> &middot; <a href="https://www.linkedin.com/in/diogosilvae/">LinkedIn</a> &middot; <a href="/feed.xml">RSS</a> &middot; <a href="https://bronzeart.pt/">Bronze Art</a> &middot; <a href="https://bronzepodcast.com/">Bronze Podcast</a></span><span>Written by hand, between bedtimes.</span></div></footer>
 </body>
