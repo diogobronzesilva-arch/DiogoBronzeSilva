@@ -1,8 +1,8 @@
 name: Production audit
 
+# Weekly schedule paused (20 Dec 2026): diogobronzesilva.com is now served by WebsitePessoal-v2.
+# Keep workflow_dispatch available for manual checks against this archived v1 repository.
 on:
-  schedule:
-    - cron: "19 7 * * 1"
   workflow_dispatch:
 
 permissions:
